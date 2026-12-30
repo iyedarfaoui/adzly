@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adzly: marketing bundles for gyms</title>
+<meta name="description" content="Marketing website for Adzly, an agency in Aindrahem that sells simple marketing bundles (Starter €20, Growth €50, Premium €100) to independent gyms.">
+<meta name="claude:search" content="Marketing website for Adzly, an agency in Aindrahem that sells simple marketing bundles to independent gyms. Visitors read what Adzly does, compare three bundles (Starter, Growth, Premium), meet the team and email the agency. Black and gold look, Poppins type with italic serif accents, and a floating glass navigation bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEBE6;--ink:#1B1A17;--mut:#5C5950;--gold:#F4B400;--dk:#1B1A17;--glass:rgba(236,235,230,.52);--edge:rgba(255,255,255,.7);--sh:rgba(27,26,23,.14);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1A17;--ink:#ECEBE6;--mut:#A8A59B;--glass:rgba(27,26,23,.5);--edge:rgba(255,255,255,.14);--sh:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#1B1A17;--ink:#ECEBE6;--mut:#A8A59B;--glass:rgba(27,26,23,.5);--edge:rgba(255,255,255,.14);--sh:rgba(0,0,0,.45)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Poppins,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Poppins,Arial,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2.7rem,7.2vw,5.4rem);max-width:15ch}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:34px;max-width:20ch}
+h3{font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
+em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;background:linear-gradient(transparent 64%,var(--gold) 64% 90%,transparent 90%);padding:0 .06em}
+p{margin:0 0 1em;max-width:60ch}
+header{position:fixed;inset:0 0 auto 0;z-index:30;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 0;pointer-events:none;transition:transform .4s cubic-bezier(.3,.7,.2,1)}
+header.hide{transform:translateY(-140%)}
+header.hide:focus-within{transform:none}
+.bar{pointer-events:auto;max-width:1040px;margin:0 auto;height:62px;padding:0 10px 0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--edge);border-radius:999px;box-shadow:0 10px 30px -10px var(--sh),inset 0 1px 0 var(--edge)}
+.logo{font-weight:700;font-size:1.55rem;letter-spacing:-.04em;text-decoration:none}
+.logo b{color:var(--gold)}
+nav{display:flex;gap:4px;align-items:center}
+nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.93rem;padding:8px 14px;border-radius:999px;transition:background .2s}
+nav a:not(.btn):hover{background:rgba(127,127,127,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--dk);font:600 .98rem/1 Poppins,Arial,sans-serif;padding:16px 30px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -10px rgba(244,180,0,.9),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 16px 30px -12px rgba(244,180,0,1),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg);filter:none}
+.btn.sm{padding:11px 22px;font-size:.9rem;margin-left:6px}
+.herowrap{position:relative;overflow:hidden}
+.herowrap::before{content:"";position:absolute;right:-140px;top:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(244,180,0,.75),rgba(244,180,0,.18) 60%,transparent 72%)}
+.herowrap::after{content:"";position:absolute;left:-120px;bottom:-160px;width:380px;height:380px;border-radius:50%;border:2px solid var(--gold);opacity:.45}
+.hero{position:relative;z-index:1;padding:170px 0 110px}
+.hero p.lead{font-size:1.25rem;margin:28px 0 34px;color:var(--mut);max-width:44ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.chips span{padding:8px 18px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge);font-weight:500;font-size:.92rem}
+.tape{height:18px;background:repeating-linear-gradient(-45deg,var(--gold) 0 20px,var(--dk) 20px 40px)}
+section{padding:96px 0}
+.rows>div{display:grid;grid-template-columns:minmax(180px,.45fr) 1fr;gap:24px;padding:28px 0;border-top:1.5px solid var(--ink)}
+.rows>div:last-child{border-bottom:1.5px solid var(--ink)}
+.rows p{margin:0;color:var(--mut)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;padding:26px 22px;border:1.5px solid var(--ink);border-radius:24px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--dk);font-weight:700;margin-bottom:18px}
+ol.steps b{display:block;font-size:1.08rem;font-weight:600;line-height:1.35;margin-bottom:8px}
+ol.steps span{color:var(--mut);font-size:.95rem;line-height:1.55;display:block}
+.band{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+.plan{padding:34px 28px 34px;border:1.5px solid var(--bg);border-radius:28px;color:var(--bg);display:flex;flex-direction:column}
+.plan.hot{background:var(--gold);color:var(--dk);border-color:var(--gold);padding-top:52px;padding-bottom:42px}
+.plan .name{font-weight:600;font-size:1.05rem}
+.plan .price{font-weight:700;font-size:4.4rem;line-height:1;letter-spacing:-.05em;margin:10px 0 18px}
+.plan p{font-size:.98rem;line-height:1.6;margin:0 0 24px}
+.plan .btn{width:100%;margin-top:auto}
+.plan.hot .btn{background:var(--dk);color:var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.flag{display:inline-block;align-self:flex-start;background:var(--dk);color:var(--gold);font-weight:600;font-size:.82rem;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.note{margin:28px 0 0;opacity:.75;font-size:.95rem}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-bottom:56px;align-items:start}
+.about h2{margin:0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 40px}
+.team div{padding:18px 0;border-top:1.5px solid var(--ink)}
+.team b{font-weight:600;font-size:1.3rem;display:block;letter-spacing:-.015em}
+.team span{color:var(--mut);font-size:.95rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+label{display:block;font-weight:500;font-size:.95rem;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--glass);border:1.5px solid var(--ink);border-radius:16px;padding:13px 16px;margin-bottom:18px}
+textarea{min-height:130px;resize:vertical}
+.status{margin-top:14px;font-size:.95rem;font-weight:500}
+.status.ok{color:#1b7f3a}
+.status.err{color:#b91c1c}
+footer{border-top:1.5px solid var(--ink);padding:28px 0 36px;color:var(--mut);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ nav a:not(.btn){display:none}
+ .hero{padding:140px 0 80px}
+ .about,.contact{grid-template-columns:1fr;gap:28px}
+ .rows>div{grid-template-columns:1fr;gap:8px}
+ ol.steps{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:1fr}
+ .plan.hot{padding-top:34px;padding-bottom:38px}
+ section{padding:72px 0}
+}
+@media(max-width:520px){ol.steps{grid-template-columns:1fr}.btn{width:100%}.btn.sm{width:auto}}
+@media(prefers-reduced-motion:reduce){header{transition:none}.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="bar">
+ <a class="logo" href="#top">adzly<b>.</b></a>
+ <nav>
+  <a href="#what">What we do</a><a href="#how">How it works</a><a href="#bundles">Bundles</a><a href="#team">Team</a>
+  <a class="btn sm" href="#contact">Get a bundle</a>
+ </nav>
+</div></header>
+
+<main id="top">
+<div class="herowrap"><div class="wrap hero">
+ <h1>More members through the door <em>this January.</em></h1>
+ <p class="lead">Adzly makes the posts, emails and designs for your gym, so you can get back to coaching.</p>
+ <div class="cta"><a class="btn" href="#bundles">See the bundles</a><a class="btn alt" href="#contact">Email us</a></div>
+ <div class="chips"><span>Posts</span><span>Designs</span><span>Emails</span></div>
+</div></div>
+<div class="tape" aria-hidden="true"></div>
+
+<section id="what"><div class="wrap">
+ <h2>The marketing you <em>don’t have time</em> for</h2>
+ <div class="rows">
+  <div><h3>Posts and designs</h3><p>Fresh, on-brand content for your social media, made for gyms and the people who train in them.</p></div>
+  <div><h3>Email campaigns</h3><p>Clear, friendly emails that bring past visitors and new neighbours back through your door.</p></div>
+  <div><h3>Campaign ideas</h3><p>Simple offers and seasonal pushes, like the January rush, planned so you always know what is coming next.</p></div>
+ </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+ <h2>How it <em>works</em></h2>
+ <ol class="steps">
+  <li><b>Tell us about your gym</b><span>Your classes, your style, your goals for new members.</span></li>
+  <li><b>We prepare the work</b><span>Posts, designs and emails, written and designed for you.</span></li>
+  <li><b>You approve it</b><span>Nothing goes out without your yes.</span></li>
+  <li><b>You get back to coaching</b><span>We keep the next round ready.</span></li>
+ </ol>
+</div></section>
+
+<section id="bundles" class="band"><div class="wrap">
+ <h2>Pick a <em>bundle</em></h2>
+ <div class="plans">
+  <div class="plan">
+   <div class="name">Starter</div>
+   <div class="price">€20</div>
+   <p>A first set of posts and designs to get your gym noticed online.</p>
+   <a class="btn" href="#contact" data-bundle="Starter">Choose Starter</a>
+  </div>
+  <div class="plan hot">
+   <span class="flag">Most gyms start here</span>
+   <div class="name">Growth</div>
+   <div class="price">€50</div>
+   <p>More posts and designs, plus email campaigns to bring members in.</p>
+   <a class="btn" href="#contact" data-bundle="Growth">Choose Growth</a>
+  </div>
+  <div class="plan">
+   <div class="name">Premium</div>
+   <div class="price">€100</div>
+   <p>Our fullest support across posts, designs and emails, with campaigns planned ahead.</p>
+   <a class="btn" href="#contact" data-bundle="Premium">Choose Premium</a>
+  </div>
+ </div>
+ <p class="note">Not sure which fits? Tell us about your gym and we will point you to the right one.</p>
+</div></section>
+
+<section id="team"><div class="wrap">
+ <div class="about">
+  <h2>Who <em>we are</em></h2>
+  <div>
+   <p>Adzly is a small marketing agency based in Aindrahem, founded by Iyed. We start with independent gyms because they are busy, personal and deserve marketing that works as hard as they do.</p>
+   <p style="margin:0">Our team is AI-powered and guided by Iyed. Each member has one job, and every piece of work is approved by a person before it reaches you.</p>
+  </div>
+ </div>
+ <div class="team">
+  <div><b>Mira</b><span>Assistant. Keeps everything on track.</span></div>
+  <div><b>David</b><span>CEO. Sets the plan and priorities.</span></div>
+  <div><b>Enzo</b><span>Finds gyms we can help.</span></div>
+  <div><b>Leo</b><span>Copywriter. Words for posts and emails.</span></div>
+  <div><b>Sophia</b><span>Graphic designer. Makes it look great.</span></div>
+  <div><b>Nora</b><span>Prepares and schedules emails.</span></div>
+  <div><b>James</b><span>Developer. Builds the tools.</span></div>
+ </div>
+</div></section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<section id="contact"><div class="wrap contact">
+ <div>
+  <h2>Let’s fill <em>your gym</em></h2>
+  <p>Tell us a little about your gym and we will reply by email with the right bundle for you.</p>
+  <p style="margin:0"><b>company.adzly@gmail.com</b><br>Aindrahem</p>
+ </div>
+ <form id="cform">
+  <label for="n">Your name</label><input id="n" required autocomplete="name" placeholder="e.g. Alex">
+  <label for="e">Your email</label><input id="e" type="email" autocomplete="email" placeholder="e.g. alex@ironworksgym.com">
+  <label for="g">Gym name</label><input id="g" placeholder="e.g. Ironworks CrossFit">
+  <label for="m">What do you need?</label><textarea id="m" required placeholder="Tell us about your classes, goals, or which bundle you want..."></textarea>
+  <div class="cta">
+   <button type="submit" class="btn" id="send">Send message</button>
+   <button type="button" class="btn alt" id="copy">Copy email</button>
+  </div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Adzly, Aindrahem</span><span><a href="/dashboard.html">Visitor Dashboard</a> · Marketing bundles for gyms</span></div></footer>
+
+<script>
+(function(){
+ fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'view'})}).catch(function(){});
+ var f=document.getElementById('cform'),n=document.getElementById('n'),e=document.getElementById('e'),g=document.getElementById('g'),m=document.getElementById('m'),s=document.getElementById('send'),st=document.getElementById('status'),cBtn=document.getElementById('copy');
+ document.querySelectorAll('[data-bundle]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var name=b.getAttribute('data-bundle');
+   m.value='I am interested in the '+name+' bundle for my gym.';
+   fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'bundle',bundle:name})}).catch(function(){});
+  });
+ });
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  s.disabled=true;s.textContent='Sending...';st.textContent='';st.className='status';
+  fetch('/api/contact',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({name:n.value.trim(),email:e.value.trim(),gym:g.value.trim(),message:m.value.trim()})
+  }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(res){
+   if(res.ok){st.textContent='Message sent! We will reply to you soon.';st.className='status ok';f.reset();}
+   else{st.textContent=res.d.error||'Could not send message.';st.className='status err';}
+  }).catch(function(){
+   st.textContent='Network error. Please try again or email company.adzly@gmail.com.';st.className='status err';
+  }).finally(function(){s.disabled=false;s.textContent='Send message';});
+ });
+ cBtn.addEventListener('click',function(){
+  navigator.clipboard.writeText('company.adzly@gmail.com').then(function(){
+   cBtn.textContent='Copied!';
+   setTimeout(function(){cBtn.textContent='Copy email'},2000);
+  });
+ });
+ var h=document.getElementById('hd'),y=0;
+ window.addEventListener('scroll',function(){
+  var c=window.pageYOffset;
+  if(c>y+8&&c>140)h.classList.add('hide');
+  else if(c<y-8||c<140)h.classList.remove('hide');
+  y=c;
+ },{passive:true});
+})();
+</script>
+</body>
+</html>

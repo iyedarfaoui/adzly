@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adzly — Visitor Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEBE6;--ink:#1B1A17;--mut:#5C5950;--gold:#F4B400;--dk:#1B1A17}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1A17;--ink:#ECEBE6;--mut:#A8A59B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Poppins,Arial,sans-serif;padding:40px 24px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+h1{margin:0;font-size:2rem;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:var(--dk);font-weight:600;padding:10px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px}
+.card{padding:24px;border:1.5px solid var(--ink);border-radius:20px}
+.card span{display:block;color:var(--mut);font-size:.9rem}
+.card b{display:block;font-size:2.4rem;line-height:1.1;margin-top:8px}
+h2{font-size:1.35rem;margin:0 0 16px}
+.list{display:grid;gap:12px}
+.item{padding:18px 20px;border:1.5px solid var(--ink);border-radius:16px}
+.item .meta{font-size:.88rem;color:var(--mut);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <h1>Adzly Visitor Dashboard</h1>
+  <a class="btn" href="/">Back to site</a>
+ </div>
+ <div class="grid">
+  <div class="card"><span>Total Page Views</span><b id="views">—</b></div>
+  <div class="card"><span>Starter Clicks</span><b id="b-starter">—</b></div>
+  <div class="card"><span>Growth Clicks</span><b id="b-growth">—</b></div>
+  <div class="card"><span>Premium Clicks</span><b id="b-premium">—</b></div>
+ </div>
+ <h2>Recent Enquiries</h2>
+ <div class="list" id="enquiries"><div class="item">Loading...</div></div>
+</div>
+<script>
+fetch('/api/stats').then(function(r){return r.json()}).then(function(d){
+ document.getElementById('views').textContent=d.views||0;
+ document.getElementById('b-starter').textContent=(d.bundles&&d.bundles.Starter)||0;
+ document.getElementById('b-growth').textContent=(d.bundles&&d.bundles.Growth)||0;
+ document.getElementById('b-premium').textContent=(d.bundles&&d.bundles.Premium)||0;
+ var el=document.getElementById('enquiries');
+ if(!d.enquiries||!d.enquiries.length){el.innerHTML='<div class="item">No enquiries yet.</div>';return;}
+ el.innerHTML=d.enquiries.map(function(q){
+  return '<div class="item"><div class="meta"><b>'+q.name+'</b> · '+q.gym+' · '+q.email+' · '+new Date(q.date).toLocaleString()+'</div><div>'+q.message+'</div></div>';
+ }).join('');
+}).catch(function(){
+ document.getElementById('enquiries').innerHTML='<div class="item">Could not load stats.</div>';
+});
+</script>
+</body>
+</html>
