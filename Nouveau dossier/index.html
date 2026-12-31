@@ -3,9 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adzly: marketing bundles for gyms</title>
-<meta name="description" content="Marketing website for Adzly, an agency in Aindrahem that sells simple marketing bundles (Starter €20, Growth €50, Premium €100) to independent gyms.">
-<meta name="claude:search" content="Marketing website for Adzly, an agency in Aindrahem that sells simple marketing bundles to independent gyms. Visitors read what Adzly does, compare three bundles (Starter, Growth, Premium), meet the team and email the agency. Black and gold look, Poppins type with italic serif accents, and a floating glass navigation bar.">
+<title>Adzly | Marketing Bundles for Gyms in Aindrahem</title>
+<meta name="description" content="Adzly creates social media posts, designs and email campaigns for independent gyms. Simple marketing bundles from €20. More members, less work.">
+<meta name="keywords" content="gym marketing, social media for gyms, gym email campaigns, fitness marketing agency, gym posts and designs, Aindrahem">
+<link rel="canonical" href="https://adzly-web.vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4B400">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adzly">
+<meta property="og:title" content="Adzly | Marketing Bundles for Gyms">
+<meta property="og:description" content="Posts, designs and emails for your gym, so you can get back to coaching. Bundles from €20.">
+<meta property="og:url" content="https://adzly-web.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Adzly | Marketing Bundles for Gyms">
+<meta name="twitter:description" content="Posts, designs and emails for your gym. Bundles from €20.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Adzly",
+  "description": "Marketing bundles (posts, designs and email campaigns) for independent gyms.",
+  "url": "https://adzly-web.vercel.app/",
+  "email": "company.adzly@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Aindrahem" },
+  "sameAs": ["https://www.instagram.com/adzly.agency/"],
+  "makesOffer": [
+    { "@type": "Offer", "name": "Starter bundle", "price": "20", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Growth bundle", "price": "50", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Premium bundle", "price": "100", "priceCurrency": "EUR" }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -85,16 +115,18 @@ textarea{min-height:130px;resize:vertical}
 footer{border-top:1.5px solid var(--ink);padding:28px 0 36px;color:var(--mut);font-size:.92rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){
+ header{position:sticky;top:0}
  nav a:not(.btn){display:none}
- .hero{padding:140px 0 80px}
+ .bar{height:56px;padding:0 8px 0 18px}
+ .hero{padding:48px 0 72px}
  .about,.contact{grid-template-columns:1fr;gap:28px}
  .rows>div{grid-template-columns:1fr;gap:8px}
  ol.steps{grid-template-columns:1fr 1fr}
  .plans{grid-template-columns:1fr}
  .plan.hot{padding-top:34px;padding-bottom:38px}
- section{padding:72px 0}
+ section{padding:64px 0}
 }
-@media(max-width:520px){ol.steps{grid-template-columns:1fr}.btn{width:100%}.btn.sm{width:auto}}
+@media(max-width:520px){.wrap{padding:0 18px}ol.steps{grid-template-columns:1fr}.cta .btn,.cta .btn.alt{width:100%}.btn.sm{width:auto;padding:10px 16px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){header{transition:none}.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -186,13 +218,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div>
   <h2>Let’s fill <em>your gym</em></h2>
   <p>Tell us a little about your gym and we will reply by email with the right bundle for you.</p>
-  <p style="margin:0"><b>company.adzly@gmail.com</b><br>Aindrahem</p>
+  <p style="margin:0 0 1em"><b>company.adzly@gmail.com</b><br>Aindrahem</p>
+  <p style="margin:0">Follow our gym marketing ideas on Instagram: <a href="https://www.instagram.com/adzly.agency/" target="_blank" rel="noopener"><b>@adzly.agency</b></a></p>
  </div>
  <form id="cform">
   <label for="n">Your name</label><input id="n" required autocomplete="name" placeholder="e.g. Alex">
   <label for="e">Your email</label><input id="e" type="email" autocomplete="email" placeholder="e.g. alex@ironworksgym.com">
   <label for="g">Gym name</label><input id="g" placeholder="e.g. Ironworks CrossFit">
   <label for="m">What do you need?</label><textarea id="m" required placeholder="Tell us about your classes, goals, or which bundle you want..."></textarea>
+  <input type="hidden" id="b" value="">
   <div class="cta">
    <button type="submit" class="btn" id="send">Send message</button>
    <button type="button" class="btn alt" id="copy">Copy email</button>
@@ -202,16 +236,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Adzly, Aindrahem</span><span><a href="/dashboard.html">Visitor Dashboard</a> · Marketing bundles for gyms</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Adzly, Aindrahem</span><span><a href="https://www.instagram.com/adzly.agency/" target="_blank" rel="noopener">Instagram</a> · Marketing bundles for gyms</span></div></footer>
 
 <script>
 (function(){
  fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'view'})}).catch(function(){});
- var f=document.getElementById('cform'),n=document.getElementById('n'),e=document.getElementById('e'),g=document.getElementById('g'),m=document.getElementById('m'),s=document.getElementById('send'),st=document.getElementById('status'),cBtn=document.getElementById('copy');
+ var f=document.getElementById('cform'),n=document.getElementById('n'),e=document.getElementById('e'),g=document.getElementById('g'),m=document.getElementById('m'),bIn=document.getElementById('b'),s=document.getElementById('send'),st=document.getElementById('status'),cBtn=document.getElementById('copy');
  document.querySelectorAll('[data-bundle]').forEach(function(b){
   b.addEventListener('click',function(){
    var name=b.getAttribute('data-bundle');
-   m.value='I am interested in the '+name+' bundle for my gym.';
+   bIn.value=name;
+   m.value='I chose the '+name+' bundle for my gym.';
    fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'bundle',bundle:name})}).catch(function(){});
   });
  });
@@ -221,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   fetch('/api/contact',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({name:n.value.trim(),email:e.value.trim(),gym:g.value.trim(),message:m.value.trim()})
+   body:JSON.stringify({name:n.value.trim(),email:e.value.trim(),gym:g.value.trim(),bundle:bIn.value,message:m.value.trim()})
   }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(res){
    if(res.ok){st.textContent='Message sent! We will reply to you soon.';st.className='status ok';f.reset();}
    else{st.textContent=res.d.error||'Could not send message.';st.className='status err';}
