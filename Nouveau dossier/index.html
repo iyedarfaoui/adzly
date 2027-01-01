@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://adzly-web.vercel.app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F4B400">
+<meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adzly">
@@ -40,8 +41,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ECEBE6;--ink:#1B1A17;--mut:#5C5950;--gold:#F4B400;--dk:#1B1A17;--glass:rgba(236,235,230,.52);--edge:rgba(255,255,255,.7);--sh:rgba(27,26,23,.14);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1A17;--ink:#ECEBE6;--mut:#A8A59B;--glass:rgba(27,26,23,.5);--edge:rgba(255,255,255,.14);--sh:rgba(0,0,0,.45)}}
+:root{color-scheme:light;--bg:#ECEBE6;--ink:#1B1A17;--mut:#5C5950;--gold:#F4B400;--dk:#1B1A17;--glass:rgba(236,235,230,.52);--edge:rgba(255,255,255,.7);--sh:rgba(27,26,23,.14);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+
 :root[data-theme="dark"]{--bg:#1B1A17;--ink:#ECEBE6;--mut:#A8A59B;--glass:rgba(27,26,23,.5);--edge:rgba(255,255,255,.14);--sh:rgba(0,0,0,.45)}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 *,*::before,*::after{box-sizing:border-box}
@@ -128,6 +129,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media(max-width:520px){.wrap{padding:0 18px}ol.steps{grid-template-columns:1fr}.cta .btn,.cta .btn.alt{width:100%}.btn.sm{width:auto;padding:10px 16px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){header{transition:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+/* --- mobile background fix --- */
+html{background:var(--bg)}
+@media(max-width:520px){
+  .herowrap::before{width:280px;height:280px;right:-150px;top:-70px;opacity:.65}
+  .herowrap::after{width:220px;height:220px;left:-110px;bottom:-120px}
+  .hero{padding:56px 0 64px}
+}
+
+/* --- animated background --- */
+@keyframes floatA{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-28px,24px,0) scale(1.06)}}
+@keyframes floatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(20px,-22px,0)}}
+.herowrap::before{animation:floatA 14s ease-in-out infinite;will-change:transform}
+.herowrap::after{animation:floatB 18s ease-in-out infinite;will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .herowrap::before,.herowrap::after{animation:none}
+}
 </style>
 </head>
 <body>
